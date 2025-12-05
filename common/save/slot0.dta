@@ -1,0 +1,20 @@
+-----------------------------|Global Info
+scene_code|dgla
+scene_name|dzungla
+scene_info|
+inventory|
+notes|X1110000000000000000000000000000000X
+notes_strona|1
+-----------------------------|Arcade Info
+arcade_scene_name|paryz
+arcade_scroll_pos_x|0
+arcade_scroll_pos_y|0
+arcade_leader_pos_x|0
+arcade_leader_pos_y|0
+-----------------------------|CS Info
+cs_scene_name|00a_intro
+cs_do_mu_status|nieodwiedzony
+cs_outro_status|nieodwiedzony
+-----------------------------|Game - Dzungla
+dzungla_status|ODWIEDZONY
+dzungla_level|3

@@ -1,0 +1,17 @@
+game_status|MENU_SLOTY
+slot0_status|full
+slot1_status|empty
+slot2_status|empty
+slot3_status|empty
+slot0_music_volume|700
+slot1_music_volume|700
+slot2_music_volume|700
+slot3_music_volume|700
+slot0_difficulty|normal
+slot1_difficulty|normal
+slot2_difficulty|normal
+slot3_difficulty|normal
+slot0_intro|odwiedzony
+slot1_intro|nieodwiedzony
+slot2_intro|nieodwiedzony
+slot3_intro|nieodwiedzony
