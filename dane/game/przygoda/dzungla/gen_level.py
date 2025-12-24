@@ -29,6 +29,7 @@ raw_data.append(['w'] * width)
 
 
 def translate_bg(cell):
+    cell = cell.strip()
     if cell == 'w': # border
         return 'MUR'
     elif cell == '.': # nothing
@@ -55,6 +56,7 @@ def translate_bg(cell):
         raise ValueError("Value out of range", cell)
 
 def translate_fg(cell):
+    cell = cell.strip()
     if cell == 'w': # border
         return ''
     elif cell == '.': # nothing
