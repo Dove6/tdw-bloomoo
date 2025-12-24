@@ -37,13 +37,13 @@ def translate_bg(cell):
     elif cell == 'z': # grass
         return 'TRAWA'
     elif cell == 'zr': # grass (robot)
-        return 'BRUK'
+        return 'TRAWA_ROBOT'
     elif cell[0] == 'e': # emitter 
         return 'BRUK'
     elif cell == 'n': # recording
         return 'TRAWA'
     elif cell == 'r': # robot
-        return 'BRUK'
+        return 'TRAWA_ROBOT'
     elif cell[0] == 'b': # gate or button
         return 'TRAWA'
     elif cell[:2] == '*b': # timer gate or button
