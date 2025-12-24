@@ -94,7 +94,7 @@ def translate_fg(cell):
     elif cell == '*bh1p': # timer button (for *bh1)
         return 'NIEKTORE_BRAMKA_POZ1_PRZYCISK'
     elif cell == '*bv1': # gate (vertical, timer)
-        return 'NIEKTORE_BRAMKA_POZ1'
+        return 'NIEKTORE_BRAMKA_PION1'
     elif cell == '*bv1p': # timer button (for *bv1)
         return 'NIEKTORE_BRAMKA_PION1_PRZYCISK'
     elif cell == 'el': # emitter 
