@@ -109,12 +109,30 @@ def translate_fg(cell):
         return 'HELP'
     elif cell == 'r': # robot
         return 'ROBOT'
-    elif cell == 'g1': # generator
-        return 'GENERATOR1'
-    elif cell == 'g2': # generator
-        return 'GENERATOR2'
-    elif cell == 'g3': # generator
-        return 'GENERATOR3'
+    elif cell == 'gh1': # generator gate (horizontal)
+        return 'GENERATOR_POZ1'
+    elif cell == 'gh2': # generator gate (horizontal)
+        return 'GENERATOR_POZ2'
+    elif cell == 'gh3': # generator gate (horizontal)
+        return 'GENERATOR_POZ3'
+    elif cell == 'gv1': # generator gate (vertical)
+        return 'GENERATOR_PION1'
+    elif cell == 'gv2': # generator gate (vertical)
+        return 'GENERATOR_PION2'
+    elif cell == 'gv3': # generator gate (vertical)
+        return 'GENERATOR_PION3'
+    elif cell == 'gh1p': # generator (for gate bh1)
+        return 'GENERATOR_POZ1_PRZYCISK'
+    elif cell == 'gh2p': # generator (for gate bh2)
+        return 'GENERATOR_POZ2_PRZYCISK'
+    elif cell == 'gh3p': # generator (for gate bh3)
+        return 'GENERATOR_POZ3_PRZYCISK'
+    elif cell == 'gv1p': # generator (for gate bv1)
+        return 'GENERATOR_PION1_PRZYCISK'
+    elif cell == 'gv2p': # generator (for gate bv2)
+        return 'GENERATOR_PION2_PRZYCISK'
+    elif cell == 'gv3p': # generator (for gate bv3)
+        return 'GENERATOR_PION3_PRZYCISK'
     elif cell == 'i': # incubator
         return 'INKUBATOR'
     else:
