@@ -1,6 +1,9 @@
 import argparse
 import csv
-import sys
+
+
+WIDTH_LIMIT = 40
+HEIGHT_LIMIT = 50
 
 
 parser = argparse.ArgumentParser(description='Save CSV level as ARR files.')
@@ -14,6 +17,10 @@ args = parser.parse_args()
 
 raw_data = list(csv.reader(args.input))
 [width, height] = [len(raw_data[0]) + 2, len(raw_data) + 2]
+if width > WIDTH_LIMIT:
+    raise ValueError("Map width too great", width, WIDTH_LIMIT)
+if height > HEIGHT_LIMIT:
+    raise ValueError("Map height too great", height, HEIGHT_LIMIT)
 for row in raw_data:
     row.insert(0, 'w')
     row.append('w')
@@ -22,48 +29,90 @@ raw_data.append(['w'] * width)
 
 
 def translate_bg(cell):
-    if cell == 'w': # wall
+    if cell == 'w': # border
         return 'MUR'
     elif cell == '.': # nothing
         return 'MUR'
     elif cell == 'z': # grass
         return 'TRAWA'
-    elif cell == 'b': # gate
-        return 'TRAWA'
-    elif cell == 'e': # emitter 
+    elif cell[0] == 'e': # emitter 
         return 'BRUK'
     elif cell == 'n': # recording
         return 'TRAWA'
     elif cell == 'r': # robot
         return 'BRUK'
-    elif cell == 'c': # hovered button
+    elif cell[0] == 'b': # gate or button
         return 'TRAWA'
-    elif cell == 'p': # button
+    elif cell[:2] == '*b': # timer gate or button
         return 'TRAWA'
-    elif cell == 'g': # generator
+    elif cell[0] == 'g': # generator
         return 'TRAWA'
+    elif cell == 'i': # incubator
+        return 'TRAWA'
+    else:
+        raise ValueError("Value out of range", cell)
 
 def translate_fg(cell):
-    if cell == 'w': # wall
+    if cell == 'w': # border
         return ''
     elif cell == '.': # nothing
         return ''
     elif cell == 'z': # grass
         return ''
-    elif cell == 'b': # gate
-        return 'DRZWI_RED_PION'
-    elif cell == 'e': # emitter 
-        return 'SERCE_KRZACZORA'
+    elif cell == 'bh1': # gate (horizontal)
+        return 'BRAMKA_POZ1'
+    elif cell == 'bh2': # gate (horizontal)
+        return 'BRAMKA_POZ2'
+    elif cell == 'bh3': # gate (horizontal)
+        return 'BRAMKA_POZ3'
+    elif cell == 'bv1': # gate (vertical)
+        return 'BRAMKA_PION1'
+    elif cell == 'bv2': # gate (vertical)
+        return 'BRAMKA_PION2'
+    elif cell == 'bv3': # gate (vertical)
+        return 'BRAMKA_PION3'
+    elif cell == 'bh1p': # button (for gate bh1)
+        return 'BRAMKA_POZ1_PRZYCISK'
+    elif cell == 'bh2p': # button (for gate bh2)
+        return 'BRAMKA_POZ2_PRZYCISK'
+    elif cell == 'bh3p': # button (for gate bh3)
+        return 'BRAMKA_POZ3_PRZYCISK'
+    elif cell == 'bv1p': # button (for gate bv1)
+        return 'BRAMKA_PION1_PRZYCISK'
+    elif cell == 'bv2p': # button (for gate bv2)
+        return 'BRAMKA_PION2_PRZYCISK'
+    elif cell == 'bv3p': # button (for gate bv3)
+        return 'BRAMKA_PION3_PRZYCISK'
+    elif cell == '*bh1': # gate (horizontal, timer)
+        return 'NIEKTORE_BRAMKA_POZ1'
+    elif cell == '*bh1p': # timer button (for *bh1)
+        return 'NIEKTORE_BRAMKA_POZ1_PRZYCISK'
+    elif cell == '*bv1': # gate (vertical, timer)
+        return 'NIEKTORE_BRAMKA_POZ1'
+    elif cell == '*bv1p': # timer button (for *bv1)
+        return 'NIEKTORE_BRAMKA_PION1_PRZYCISK'
+    elif cell == 'el': # emitter 
+        return 'EMITER_L'
+    elif cell == 'er': # emitter 
+        return 'EMITER_R'
+    elif cell == 'eu': # emitter 
+        return 'EMITER_U'
+    elif cell == 'ed': # emitter 
+        return 'EMITER_D'
     elif cell == 'n': # recording
-        return 'TRATWA'
+        return 'HELP'
     elif cell == 'r': # robot
         return 'MASKA'
-    elif cell == 'c': # hovered button
-        return 'POSADZKA_POPEKANA'
-    elif cell == 'p': # button
-        return 'KLUCZ_RED'
-    elif cell == 'g': # generator
-        return 'OSTRZALKA_DUZA'
+    elif cell == 'g1': # generator
+        return 'GENERATOR1'
+    elif cell == 'g2': # generator
+        return 'GENERATOR2'
+    elif cell == 'g3': # generator
+        return 'GENERATOR3'
+    elif cell == 'i': # incubator
+        return 'INKUBATOR'
+    else:
+        raise ValueError("Value out of range", cell)
 
 
 data_bg = [
