@@ -35,6 +35,8 @@ def translate_bg(cell):
         return 'MUR'
     elif cell == 'z': # grass
         return 'TRAWA'
+    elif cell == 'zr': # grass (robot)
+        return 'BRUK'
     elif cell[0] == 'e': # emitter 
         return 'BRUK'
     elif cell == 'n': # recording
@@ -58,6 +60,8 @@ def translate_fg(cell):
     elif cell == '.': # nothing
         return ''
     elif cell == 'z': # grass
+        return ''
+    elif cell == 'zr': # grass (robot)
         return ''
     elif cell == 'bh1': # gate (horizontal)
         return 'BRAMKA_POZ1'
@@ -102,7 +106,7 @@ def translate_fg(cell):
     elif cell == 'n': # recording
         return 'HELP'
     elif cell == 'r': # robot
-        return 'MASKA'
+        return 'ROBOT'
     elif cell == 'g1': # generator
         return 'GENERATOR1'
     elif cell == 'g2': # generator
